@@ -1,16 +1,20 @@
 import { NgModule } from '@angular/core';
 import { SharedModule } from '../shared/shared.module';
 import { BookRoutingModule } from './book-routing.module';
-import { BookComponent } from './book.component';
 import { NgbDatepickerModule, NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { CoreModule  } from '@abp/ng.core';
+import { BookComponent } from './book.component';
 
 @NgModule({
+  declarations: [
+  ],
   imports: [
     SharedModule,
     BookRoutingModule,
-    BookComponent,
     NgbDatepickerModule,
-    NgbDropdownModule, // << thêm
+    NgbDropdownModule,
+    CoreModule,
+    BookComponent,
   ],
 })
 export class BookModule {}

@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/prefer-inject */
-import { ListService, LocalizationModule, PagedResultDto } from '@abp/ng.core';
-import { Component, OnInit } from '@angular/core';
+import { ListService, LocalizationModule, PagedResultDto, PermissionService  } from '@abp/ng.core';
+import { Component, OnInit, NO_ERRORS_SCHEMA } from '@angular/core';
 import { BookDto } from '../proxy/dto';
 import { BookService } from '../proxy/implement/book.service';
 import { BaseThemeSharedModule, Confirmation, ConfirmationService } from '@abp/ng.theme.shared';
@@ -18,6 +18,7 @@ import {
   selector: 'app-book',
   templateUrl: './book.component.html',
   styleUrls: ['./book.component.scss'],
+  schemas: [NO_ERRORS_SCHEMA],
   providers: [
     ListService,
     { provide: NgbDateAdapter, useClass: NgbDateNativeAdapter },
@@ -35,18 +36,21 @@ import {
 })
 export class BookComponent implements OnInit {
   book = { items: [], totalCount: 0 } as PagedResultDto<BookDto>;
-
   isModalOpen = false;
   form: FormGroup;
   bookTypes = bookTypeOptions;
   selectedBook = {} as BookDto;
+  canCreate: boolean = false; 
+  
+  canEdit: boolean = false; 
+  canDelete: boolean = false; 
 
-  // eslint-disable-next-line @angular-eslint/prefer-inject
   constructor(
+    private permissionService: PermissionService,
     public readonly list: ListService,
     private bookService: BookService,
     private fb: FormBuilder,
-     private confirmation: ConfirmationService 
+    private confirmation: ConfirmationService 
   ) {}
 
   ngOnInit() {
@@ -56,15 +60,21 @@ export class BookComponent implements OnInit {
     this.list.hookToQuery(bookStreamCreator).subscribe(response => {
       this.book = response;
     });
-  }
 
+    this.canCreate = this.permissionService.getGrantedPolicy('BookStore.Books.Create');
+    this.canDelete = this.permissionService.getGrantedPolicy('BookStore.Books.Delete');
+    this.canEdit = this.permissionService.getGrantedPolicy('BookStore.Books.Edit');
+    console.log("🚀 ~ BookComponent ~ ngOnInit ~ create:", this.canDelete)
+  }
+  
   createBook() {
     this.selectedBook = {} as BookDto;
-    this.buildForm(); // add this line
+    this.buildForm();
     this.isModalOpen = true;
   }
 
   editBook(id: string) {
+    console.log("🚀 ~ BookComponent ~ editBook ~ id:", id);
     this.bookService.get(id).subscribe(book => {
       this.selectedBook = book;
       this.buildForm();
@@ -101,10 +111,11 @@ export class BookComponent implements OnInit {
   }
 
   delete(id: string) {
-  this.confirmation.warn('::AreYouSureToDelete', '::AreYouSure').subscribe((status) => {
-    if (status === Confirmation.Status.confirm) {
-      this.bookService.delete(id).subscribe(() => this.list.get());
-    }
-  });
-}
+    console.log("🚀 ~ BookComponent ~ delete ~ id:", id);
+    this.confirmation.warn('::AreYouSureToDelete', '::AreYouSure').subscribe((status) => {
+      if (status === Confirmation.Status.confirm) {
+        this.bookService.delete(id).subscribe(() => this.list.get());
+      }
+    });
+  }
 }
