@@ -24,4 +24,6 @@ export const APP_ROUTES: Routes = [
     loadChildren: () => import('@abp/ng.setting-management').then(c => c.createRoutes()),
   },
   { path: 'books', loadChildren: () => import('./books/book.module').then(m => m.BookModule) },
+  
+  { path: 'educations', loadChildren: () => import('./education/education.module').then(e => e.EducationModule) },
 ];

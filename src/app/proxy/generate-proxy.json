@@ -873,118 +873,116 @@
       "rootPath": "app",
       "remoteServiceName": "Default",
       "controllers": {
-        "BookStore.Implement.BookAppService": {
+        "BookStore.Controllers.BookController": {
           "controllerName": "Book",
           "controllerGroupName": "Book",
-          "isRemoteService": true,
+          "isRemoteService": false,
           "isIntegrationService": false,
           "apiVersion": null,
-          "type": "BookStore.Implement.BookAppService",
-          "interfaces": [
-            {
-              "type": "BookStore.Interface.IBookAppService",
-              "name": "IBookAppService",
-              "methods": [
-                {
-                  "name": "GetAsync",
-                  "parametersOnMethod": [
-                    {
-                      "name": "id",
-                      "typeAsString": "System.Guid, System.Private.CoreLib",
-                      "type": "System.Guid",
-                      "typeSimple": "string",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "BookStore.DTO.BookDto",
-                    "typeSimple": "BookStore.DTO.BookDto"
-                  }
-                },
-                {
-                  "name": "GetListAsync",
-                  "parametersOnMethod": [
-                    {
-                      "name": "input",
-                      "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
-                      "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                      "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.BookDto>",
-                    "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.BookDto>"
-                  }
-                },
-                {
-                  "name": "CreateAsync",
-                  "parametersOnMethod": [
-                    {
-                      "name": "input",
-                      "typeAsString": "BookStore.DTO.CreateUpdateBookDto, BookStore.Application",
-                      "type": "BookStore.DTO.CreateUpdateBookDto",
-                      "typeSimple": "BookStore.DTO.CreateUpdateBookDto",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "BookStore.DTO.BookDto",
-                    "typeSimple": "BookStore.DTO.BookDto"
-                  }
-                },
-                {
-                  "name": "UpdateAsync",
-                  "parametersOnMethod": [
-                    {
-                      "name": "id",
-                      "typeAsString": "System.Guid, System.Private.CoreLib",
-                      "type": "System.Guid",
-                      "typeSimple": "string",
-                      "isOptional": false,
-                      "defaultValue": null
-                    },
-                    {
-                      "name": "input",
-                      "typeAsString": "BookStore.DTO.CreateUpdateBookDto, BookStore.Application",
-                      "type": "BookStore.DTO.CreateUpdateBookDto",
-                      "typeSimple": "BookStore.DTO.CreateUpdateBookDto",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "BookStore.DTO.BookDto",
-                    "typeSimple": "BookStore.DTO.BookDto"
-                  }
-                },
-                {
-                  "name": "DeleteAsync",
-                  "parametersOnMethod": [
-                    {
-                      "name": "id",
-                      "typeAsString": "System.Guid, System.Private.CoreLib",
-                      "type": "System.Guid",
-                      "typeSimple": "string",
-                      "isOptional": false,
-                      "defaultValue": null
-                    }
-                  ],
-                  "returnValue": {
-                    "type": "System.Void",
-                    "typeSimple": "System.Void"
-                  }
-                }
-              ]
-            }
-          ],
+          "type": "BookStore.Controllers.BookController",
+          "interfaces": [],
           "actions": {
-            "CreateAsyncByInput": {
-              "uniqueName": "CreateAsyncByInput",
-              "name": "CreateAsync",
+            "GetBooksAsyncByInput": {
+              "uniqueName": "GetBooksAsyncByInput",
+              "name": "GetBooksAsync",
+              "httpMethod": "GET",
+              "url": "api/app/book",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto, Volo.Abp.Ddd.Application.Contracts",
+                  "type": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "typeSimple": "Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "Sorting",
+                  "jsonName": null,
+                  "type": "System.String",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Query",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "SkipCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Query",
+                  "descriptorName": "input"
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "MaxResultCount",
+                  "jsonName": null,
+                  "type": "System.Int32",
+                  "typeSimple": "number",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Query",
+                  "descriptorName": "input"
+                }
+              ],
+              "returnValue": {
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.BookDto>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.BookDto>"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "BookStore.Controllers.BookController"
+            },
+            "GetBookAsyncById": {
+              "uniqueName": "GetBookAsyncById",
+              "name": "GetBookAsync",
+              "httpMethod": "GET",
+              "url": "api/app/book/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "BookStore.DTO.BookDto",
+                "typeSimple": "BookStore.DTO.BookDto"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "BookStore.Controllers.BookController"
+            },
+            "CreateBookAsyncByInput": {
+              "uniqueName": "CreateBookAsyncByInput",
+              "name": "CreateBookAsync",
               "httpMethod": "POST",
               "url": "api/app/book",
               "supportedVersions": [],
@@ -1017,11 +1015,11 @@
                 "typeSimple": "BookStore.DTO.BookDto"
               },
               "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.ICreateAppService<BookStore.DTO.BookDto,BookStore.DTO.CreateUpdateBookDto>"
+              "implementFrom": "BookStore.Controllers.BookController"
             },
-            "UpdateAsyncByIdAndInput": {
-              "uniqueName": "UpdateAsyncByIdAndInput",
-              "name": "UpdateAsync",
+            "UpdateBookAsyncByIdAndInput": {
+              "uniqueName": "UpdateBookAsyncByIdAndInput",
+              "name": "UpdateBookAsync",
               "httpMethod": "PUT",
               "url": "api/app/book/{id}",
               "supportedVersions": [],
@@ -1074,11 +1072,11 @@
                 "typeSimple": "BookStore.DTO.BookDto"
               },
               "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.IUpdateAppService<BookStore.DTO.BookDto,System.Guid,BookStore.DTO.CreateUpdateBookDto>"
+              "implementFrom": "BookStore.Controllers.BookController"
             },
-            "DeleteAsyncById": {
-              "uniqueName": "DeleteAsyncById",
-              "name": "DeleteAsync",
+            "DeleteBookAsyncById": {
+              "uniqueName": "DeleteBookAsyncById",
+              "name": "DeleteBookAsync",
               "httpMethod": "DELETE",
               "url": "api/app/book/{id}",
               "supportedVersions": [],
@@ -1111,13 +1109,24 @@
                 "typeSimple": "System.Void"
               },
               "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.IDeleteAppService<System.Guid>"
-            },
-            "GetAsyncById": {
-              "uniqueName": "GetAsyncById",
-              "name": "GetAsync",
+              "implementFrom": "BookStore.Controllers.BookController"
+            }
+          }
+        },
+        "BookStore.Controllers.EducationController": {
+          "controllerName": "Education",
+          "controllerGroupName": null,
+          "isRemoteService": false,
+          "isIntegrationService": false,
+          "apiVersion": null,
+          "type": "BookStore.Controllers.EducationController",
+          "interfaces": [],
+          "actions": {
+            "GetBookAsyncById": {
+              "uniqueName": "GetBookAsyncById",
+              "name": "GetBookAsync",
               "httpMethod": "GET",
-              "url": "api/app/book/{id}",
+              "url": "api/app/education/{id}",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
@@ -1144,17 +1153,54 @@
                 }
               ],
               "returnValue": {
-                "type": "BookStore.DTO.BookDto",
-                "typeSimple": "BookStore.DTO.BookDto"
+                "type": "BookStore.DTO.EducationDto",
+                "typeSimple": "BookStore.DTO.EducationDto"
               },
               "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<BookStore.DTO.BookDto,BookStore.DTO.BookDto,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+              "implementFrom": "BookStore.Controllers.EducationController"
+            },
+            "CreateBookAsyncByInput": {
+              "uniqueName": "CreateBookAsyncByInput",
+              "name": "CreateBookAsync",
+              "httpMethod": "POST",
+              "url": "api/app/education",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "input",
+                  "typeAsString": "BookStore.DTO.CreateUpdateEducationDto, BookStore.Application",
+                  "type": "BookStore.DTO.CreateUpdateEducationDto",
+                  "typeSimple": "BookStore.DTO.CreateUpdateEducationDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "BookStore.DTO.CreateUpdateEducationDto",
+                  "typeSimple": "BookStore.DTO.CreateUpdateEducationDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "BookStore.DTO.EducationDto",
+                "typeSimple": "BookStore.DTO.EducationDto"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "BookStore.Controllers.EducationController"
             },
             "GetListAsyncByInput": {
               "uniqueName": "GetListAsyncByInput",
               "name": "GetListAsync",
               "httpMethod": "GET",
-              "url": "api/app/book",
+              "url": "api/app/education",
               "supportedVersions": [],
               "parametersOnMethod": [
                 {
@@ -1176,7 +1222,7 @@
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
+                  "bindingSourceId": "Query",
                   "descriptorName": "input"
                 },
                 {
@@ -1188,7 +1234,7 @@
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
+                  "bindingSourceId": "Query",
                   "descriptorName": "input"
                 },
                 {
@@ -1200,16 +1246,110 @@
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
-                  "bindingSourceId": "ModelBinding",
+                  "bindingSourceId": "Query",
                   "descriptorName": "input"
                 }
               ],
               "returnValue": {
-                "type": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.BookDto>",
-                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.BookDto>"
+                "type": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.EducationDto>",
+                "typeSimple": "Volo.Abp.Application.Dtos.PagedResultDto<BookStore.DTO.EducationDto>"
               },
               "allowAnonymous": null,
-              "implementFrom": "Volo.Abp.Application.Services.IReadOnlyAppService<BookStore.DTO.BookDto,BookStore.DTO.BookDto,System.Guid,Volo.Abp.Application.Dtos.PagedAndSortedResultRequestDto>"
+              "implementFrom": "BookStore.Controllers.EducationController"
+            },
+            "DeleteBookAsyncById": {
+              "uniqueName": "DeleteBookAsyncById",
+              "name": "DeleteBookAsync",
+              "httpMethod": "DELETE",
+              "url": "api/app/education/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "System.Void",
+                "typeSimple": "System.Void"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "BookStore.Controllers.EducationController"
+            },
+            "UpdateBookAsyncByIdAndInput": {
+              "uniqueName": "UpdateBookAsyncByIdAndInput",
+              "name": "UpdateBookAsync",
+              "httpMethod": "PUT",
+              "url": "api/app/education/{id}",
+              "supportedVersions": [],
+              "parametersOnMethod": [
+                {
+                  "name": "id",
+                  "typeAsString": "System.Guid, System.Private.CoreLib",
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null
+                },
+                {
+                  "name": "input",
+                  "typeAsString": "BookStore.DTO.CreateUpdateEducationDto, BookStore.Application",
+                  "type": "BookStore.DTO.CreateUpdateEducationDto",
+                  "typeSimple": "BookStore.DTO.CreateUpdateEducationDto",
+                  "isOptional": false,
+                  "defaultValue": null
+                }
+              ],
+              "parameters": [
+                {
+                  "nameOnMethod": "id",
+                  "name": "id",
+                  "jsonName": null,
+                  "type": "System.Guid",
+                  "typeSimple": "string",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": [],
+                  "bindingSourceId": "Path",
+                  "descriptorName": ""
+                },
+                {
+                  "nameOnMethod": "input",
+                  "name": "input",
+                  "jsonName": null,
+                  "type": "BookStore.DTO.CreateUpdateEducationDto",
+                  "typeSimple": "BookStore.DTO.CreateUpdateEducationDto",
+                  "isOptional": false,
+                  "defaultValue": null,
+                  "constraintTypes": null,
+                  "bindingSourceId": "Body",
+                  "descriptorName": ""
+                }
+              ],
+              "returnValue": {
+                "type": "BookStore.DTO.EducationDto",
+                "typeSimple": "BookStore.DTO.EducationDto"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "BookStore.Controllers.EducationController"
             }
           }
         }
@@ -4082,6 +4222,60 @@
         }
       ]
     },
+    "BookStore.DTO.CreateUpdateEducationDto": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Degree",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": true,
+          "minLength": 0,
+          "maxLength": 128,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "BookStore.DTO.EducationDto": {
+      "baseType": "Volo.Abp.Application.Dtos.AuditedEntityDto<System.Guid>",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Degree",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Status",
+          "jsonName": null,
+          "type": "BookStore.Enum.EducationStatus",
+          "typeSimple": "enum",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "BookStore.Enum.BookType": {
       "baseType": "System.Enum",
       "isEnum": true,
@@ -4106,6 +4300,20 @@
         6,
         7,
         8
+      ],
+      "genericArguments": null,
+      "properties": null
+    },
+    "BookStore.Enum.EducationStatus": {
+      "baseType": "System.Enum",
+      "isEnum": true,
+      "enumNames": [
+        "Active",
+        "Deleted"
+      ],
+      "enumValues": [
+        0,
+        1
       ],
       "genericArguments": null,
       "properties": null

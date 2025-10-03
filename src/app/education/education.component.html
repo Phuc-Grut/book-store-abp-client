@@ -1,0 +1,82 @@
+<div class="card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col col-md-6">
+                <h5 class="card-title">
+                    {{ ':Menu:Education' | abpLocalization }}
+                </h5>
+            </div>
+            <div class="text-end col col-md-6">
+                <div class="text-lg-end pt-2">
+                    <button id="create" class="btn btn-primary" type="button" (click)="createEd()">
+                        <i class="fa fa-plus me-1"></i>
+                        <span>{{ '::NewEducation' | abpLocalization }}</span>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <ngx-datatable [rows]="education.items" [count]="education.totalCount" [list]="list" default>
+
+            <ngx-datatable-column [name]="'::Actions' | abpLocalization" [maxWidth]="150" [sortable]="false">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                    <div ngbDropdown container="body" class="d-inline-block">
+                        <button class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown"
+                            aria-haspopup="true" ngbDropdownToggle>
+                            <i class="fa fa-cog me-1"></i>{{ '::Actions' | abpLocalization }}
+                        </button>
+                        <div ngbDropdownMenu>
+                            <!-- <button ngbDropdownItem (click)="edit(row.id)">
+                                {{ '::Edit' | abpLocalization }}
+                            </button>
+
+                            <div ngbDropdownMenu>
+                                <button ngbDropdownItem (click)="delete(row.id)">
+                                    {{ '::Delete' | abpLocalization }}
+                                </button>
+                            </div> -->
+
+                        </div>
+                    </div>
+                </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column [name]="'::Degree' | abpLocalization" prop="degree"></ngx-datatable-column>
+            <ngx-datatable-column [name]="'::Status' | abpLocalization" prop="status">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                    {{ '::Enum:EducationStatus.' + row.status | abpLocalization }}
+                </ng-template>
+            </ngx-datatable-column>
+        </ngx-datatable>
+    </div>
+
+    <abp-modal [(visible)]="isModalOpen">
+        <ng-template #abpHeader>
+            <h3>{{ (selectedEducation.id ? '::Edit' : '::New Education' ) | abpLocalization }}</h3>
+        </ng-template>
+
+        <ng-template #abpBody>
+            <form [formGroup]="form" (ngSubmit)="save()">
+                <div class="mt-2">
+                    <label for="education-degree">Degree</label><span> * </span>
+                    <input type="text" id="education-degree" class="form-control" formControlName="degree" autofocus />
+                </div>
+            </form>
+        </ng-template>
+
+        <ng-template #abpFooter>
+            <button type="button" class="btn btn-secondary" abpClose>
+                {{ '::Close' | abpLocalization }}
+            </button>
+
+            <!--added save button-->
+            <button class="btn btn-primary" (click)="save()" [disabled]="form.invalid">
+                <i class="fa fa-check mr-1"></i>
+                {{ '::Save' | abpLocalization }}
+            </button>
+        </ng-template>
+
+    </abp-modal>
+</div>

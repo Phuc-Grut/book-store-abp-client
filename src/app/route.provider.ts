@@ -32,5 +32,20 @@ function configureRoutes() {
       layout: eLayoutType.application,
       requiredPolicy: 'BookStore.Books',
     },
+    {
+      path: '/education-store',
+      name: '::Menu:EducationStore',
+      iconClass: 'fas fa-book',
+      order: 2,
+      layout: eLayoutType.application,
+      // requiredPolicy: 'BookStore.Education',
+    },
+    {
+      path: '/educations',
+      name: '::Menu:Education',
+      parentName: '::Menu:EducationStore',
+      layout: eLayoutType.application,
+      // requiredPolicy: 'BookStore.Education',
+    },
   ]);
 }

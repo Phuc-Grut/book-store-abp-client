@@ -10,7 +10,7 @@ export class BookService {
   apiName = 'Default';
   
 
-  create = (input: CreateUpdateBookDto, config?: Partial<Rest.Config>) =>
+  createBook = (input: CreateUpdateBookDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, BookDto>({
       method: 'POST',
       url: '/api/app/book',
@@ -19,7 +19,7 @@ export class BookService {
     { apiName: this.apiName,...config });
   
 
-  delete = (id: string, config?: Partial<Rest.Config>) =>
+  deleteBook = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({
       method: 'DELETE',
       url: `/api/app/book/${id}`,
@@ -27,7 +27,7 @@ export class BookService {
     { apiName: this.apiName,...config });
   
 
-  get = (id: string, config?: Partial<Rest.Config>) =>
+  getBook = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, BookDto>({
       method: 'GET',
       url: `/api/app/book/${id}`,
@@ -35,7 +35,7 @@ export class BookService {
     { apiName: this.apiName,...config });
   
 
-  getList = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
+  getBooks = (input: PagedAndSortedResultRequestDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<BookDto>>({
       method: 'GET',
       url: '/api/app/book',
@@ -44,7 +44,7 @@ export class BookService {
     { apiName: this.apiName,...config });
   
 
-  update = (id: string, input: CreateUpdateBookDto, config?: Partial<Rest.Config>) =>
+  updateBook = (id: string, input: CreateUpdateBookDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, BookDto>({
       method: 'PUT',
       url: `/api/app/book/${id}`,
